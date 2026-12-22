@@ -43,7 +43,7 @@ npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put EMAIL_FROM
 ```
 
-Añade también las claves de Mercado Pago, Stripe y Sanity si las usas. `APP_URL` y `AUTH_URL` deben ser la URL pública del Worker, por ejemplo `https://tempozero.<subdominio>.workers.dev`.
+Añade también las claves de Mercado Pago, Stripe y Sanity si las usas. `APP_URL` y `AUTH_URL` deben ser la URL pública del Worker, por ejemplo `https://tempozerocloudflare.<subdominio>.workers.dev`.
 
 Para `npm run preview`, copia `.dev.vars.example` a `.dev.vars` y ten las mismas variables en `.env.local` o `.dev.vars`.
 
@@ -83,7 +83,7 @@ npm run deploy
 
 `npm run build` genera el Worker de OpenNext en `.open-next/`. El build de Next.js queda en `npm run build:next`.
 
-También puedes conectar el repositorio en Cloudflare Workers Builds. El comando de build por defecto, `npm run build`, ya produce `.open-next/`. El comando de deploy puede seguir siendo `npx wrangler deploy`. Si prefieres los comandos oficiales del adaptador:
+También puedes conectar el repositorio en Cloudflare Workers Builds. El nombre del Worker en el dashboard debe coincidir con `name` y con `WORKER_SELF_REFERENCE` en `wrangler.jsonc` (`tempozerocloudflare`). El comando de build por defecto, `npm run build`, ya produce `.open-next/`. El comando de deploy puede seguir siendo `npx wrangler deploy`. Si prefieres los comandos oficiales del adaptador:
 
 - Build: `npx opennextjs-cloudflare build`
 - Deploy: `npx opennextjs-cloudflare deploy`
