@@ -65,6 +65,8 @@ npm run db:migrate
 npm run dev
 ```
 
+Cloudflare Workers Builds instala con `npm ci` y npm 10. Si cambias dependencias, regenera el lockfile con `npx npm@10.9.2 install` antes de publicar.
+
 `npm run dev` sigue usando Next.js. Con `initOpenNextCloudflareForDev`, el binding local de R2 queda disponible.
 
 Para probar el runtime de Workers:
