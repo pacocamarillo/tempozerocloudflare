@@ -81,7 +81,14 @@ npm run preview
 npm run deploy
 ```
 
-También puedes conectar el repositorio en Cloudflare Workers Builds. En ese caso declara las variables `NEXT_PUBLIC_*` y `DATABASE_URL` como variables de build.
+`npm run build` genera el Worker de OpenNext en `.open-next/`. El build de Next.js queda en `npm run build:next`.
+
+También puedes conectar el repositorio en Cloudflare Workers Builds. El comando de build por defecto, `npm run build`, ya produce `.open-next/`. El comando de deploy puede seguir siendo `npx wrangler deploy`. Si prefieres los comandos oficiales del adaptador:
+
+- Build: `npx opennextjs-cloudflare build`
+- Deploy: `npx opennextjs-cloudflare deploy`
+
+Declara las variables `NEXT_PUBLIC_*` y `DATABASE_URL` como variables de build.
 
 ## Límites del plan Free
 
@@ -94,6 +101,8 @@ R2 Free incluye 10 GB-mes, 1 millón de operaciones de escritura y 10 millones d
 | Script | Uso |
 | --- | --- |
 | `npm run dev` | Next.js en local |
+| `npm run build` | Build OpenNext para Workers |
+| `npm run build:next` | Build de Next.js |
 | `npm run preview` | Build OpenNext y preview en workerd |
 | `npm run deploy` | Build y deploy a Workers |
 | `npm run db:migrate` | Migraciones Drizzle |
