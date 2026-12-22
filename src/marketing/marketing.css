@@ -1,0 +1,257 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+
+@layer utilities {
+  .marketing-root {
+    @tailwind utilities;
+  }
+}
+
+.marketing-root,
+html[data-theme="light"] .marketing-root {
+  /* Paleta del logo Tempozero: azul marino, verde, azul petróleo y naranja. */
+  --bg: #f1f5f8;
+  --bg-top: #f6f9fb;
+  --bg-bottom: #e8eef3;
+  --bg-deep: #07111c;
+  --ink: #0e1722;
+  --muted: #4a5a6a;
+  --line: #d3dde6;
+  --brand: #22b957;
+  --brand-deep: #0e8f3f;
+  --accent: #f57c14;
+  --teal: #0a8fb8;
+  --sand: #e3ecf2;
+  --glow: rgba(10, 143, 184, 0.22);
+  --glow-accent: rgba(245, 124, 20, 0.14);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --input-bg: #ffffff;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] .marketing-root {
+  --bg: #0b1520;
+  --bg-top: #08111a;
+  --bg-bottom: #060d15;
+  --bg-deep: #050b13;
+  --ink: #e8f0f6;
+  --muted: #b3c3d1;
+  --line: #26394a;
+  --brand: #3ddc6a;
+  --brand-deep: #7cf0a1;
+  --accent: #ff8a2a;
+  --teal: #29b6dc;
+  --sand: #12212f;
+  --glow: rgba(41, 182, 220, 0.14);
+  --glow-accent: rgba(255, 138, 42, 0.1);
+  --surface: rgba(15, 28, 41, 0.94);
+  --surface-solid: #0f1c29;
+  --input-bg: #0b1520;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-accent: var(--accent);
+  --color-teal: var(--teal);
+  --color-sand: var(--sand);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+.marketing-root {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--glow), transparent 60%),
+    radial-gradient(900px 420px at 100% -10%, var(--glow-accent), transparent 60%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 40%, var(--bg-bottom) 100%);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+.marketing-root *,
+.marketing-root *::before,
+.marketing-root *::after {
+  box-sizing: border-box;
+}
+
+.marketing-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.marketing-root img {
+  max-width: 100%;
+  height: auto;
+}
+
+.marketing-root .display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.marketing-root .container {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.marketing-root .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.35rem;
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.marketing-root .btn:hover {
+  transform: translateY(-1px);
+}
+
+.marketing-root .btn-primary {
+  background: var(--brand);
+  color: var(--bg-deep);
+}
+
+.marketing-root .btn-primary:hover {
+  background: color-mix(in srgb, var(--brand) 82%, white);
+}
+
+.marketing-root .btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: white;
+  background: rgba(7, 17, 28, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.marketing-root .btn-ghost-dark {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+
+.marketing-root .section {
+  padding: 4.5rem 0;
+}
+
+.marketing-root .section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 1rem;
+}
+
+.marketing-root .muted {
+  color: var(--muted);
+}
+
+.marketing-root .surface {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.marketing-root .surface-solid {
+  background: var(--surface-solid);
+  color: var(--ink);
+}
+
+.marketing-root .pref-group {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+}
+
+.marketing-root .pref-option {
+  padding: 0.35rem 0.55rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.marketing-root .pref-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  padding-inline: 0;
+}
+
+html[data-locale="es"] .marketing-root [data-locale-option="es"],
+html[data-locale="en"] .marketing-root [data-locale-option="en"],
+html[data-locale="pt"] .marketing-root [data-locale-option="pt"],
+html[data-theme="light"] .marketing-root [data-theme-option="light"],
+html[data-theme="dark"] .marketing-root [data-theme-option="dark"] {
+  background: var(--brand);
+  color: var(--bg-deep);
+}
+
+.marketing-root .carousel-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.marketing-root .carousel-nav:hover {
+  background: var(--sand);
+  border-color: var(--brand-deep);
+}
+
+.marketing-root .field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.marketing-root .field input,
+.marketing-root .field select,
+.marketing-root .field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.marketing-root .field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.marketing-root .error {
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-root .btn:hover {
+    transform: none;
+  }
+}
