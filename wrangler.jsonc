@@ -25,14 +25,13 @@
       "bucket_name": "tempozero-opennext-cache"
     }
   ],
-  // Opcional: Hyperdrive delante de PostgreSQL. Crea el recurso y descomenta.
-  // "hyperdrive": [
-  //   {
-  //     "binding": "HYPERDRIVE",
-  //     "id": "<HYPERDRIVE_ID>",
-  //     "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/lambda_score"
-  //   }
-  // ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "9d8b256c985343eab17aaa7dbad6fb6b",
+      "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/lambda_score"
+    }
+  ],
   "observability": {
     "enabled": true
   }
