@@ -92,7 +92,7 @@ Declara las variables `NEXT_PUBLIC_*` y `DATABASE_URL` como variables de build.
 
 ## Límites del plan Free
 
-Workers Free permite 100 000 peticiones al día y **10 ms de CPU por petición**. El tiempo de espera de red (Postgres, R2, APIs) no cuenta como CPU. El renderizado de Next.js, el login con argon2 y algunas acciones de servidor pueden superar esos 10 ms y devolver el error 1102. Si eso ocurre de forma constante, el plan Workers Paid sube el límite de CPU.
+Workers Free permite 100 000 peticiones al día y **10 ms de CPU por petición**. El tiempo de espera de red (Postgres, R2, APIs) no cuenta como CPU. El hash de contraseñas se calcula en Postgres con `pgcrypto` (`crypt` / `gen_salt('bf', 10)`). El renderizado de Next.js y algunas acciones de servidor pueden superar esos 10 ms y devolver el error 1102. Si eso ocurre de forma constante, el plan Workers Paid sube el límite de CPU.
 
 R2 Free incluye 10 GB-mes, 1 millón de operaciones de escritura y 10 millones de lecturas.
 
