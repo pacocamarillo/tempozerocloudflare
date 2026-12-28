@@ -22,13 +22,13 @@ npx wrangler r2 bucket create tempozero-opennext-cache
 
 Los nombres deben coincidir con `wrangler.jsonc`. El Worker usa el binding `R2_BUCKET`; no hace falta crear claves S3 para producción.
 
-Opcional: Hyperdrive delante de Postgres.
+Hyperdrive delante de Postgres ya está declarado en `wrangler.jsonc` con el binding `HYPERDRIVE`. Si creas otra configuración:
 
 ```bash
 npx wrangler hyperdrive create tempozero-db --connection-string="postgresql://USER:PASSWORD@HOST/DB?sslmode=require"
 ```
 
-Copia el id que devuelve el comando, descomenta el bloque `hyperdrive` en `wrangler.jsonc` y pega el id.
+Copia el id que devuelve el comando y pégalo en el bloque `hyperdrive` de `wrangler.jsonc`.
 
 ## Variables y secretos
 
