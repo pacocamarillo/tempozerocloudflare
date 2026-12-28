@@ -16,9 +16,10 @@ function resolveDatabaseUrl(): string {
 
 function createDatabase(url: string): Database {
   const workers = runningOnWorkers();
+  const hyperdrive = Boolean(getCloudflareEnvSync()?.HYPERDRIVE?.connectionString?.trim());
   const client = postgres(url, {
     max: 1,
-    prepare: workers ? false : undefined,
+    prepare: workers && !hyperdrive ? false : undefined,
     idle_timeout: workers ? 5 : undefined,
     connect_timeout: 15,
     fetch_types: workers ? false : undefined,
